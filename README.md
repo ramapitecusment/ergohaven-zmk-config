@@ -12,6 +12,7 @@ This repo includes host OS settings for using Windows-style shortcuts on macOS w
 
 - macOS Karabiner rule: `host/karabiner/imperial44-windows-shortcuts.json`
 - Setup notes: `docs/imperial44-windows-shortcuts-on-macos.md`
+- September 2026 audit and remaining limitations: `docs/karabiner-audit-2026-09-09.md`
 
 The setup is host-side. It does not require changing ZMK firmware.
 
@@ -32,8 +33,8 @@ It maps common Windows actions to their macOS equivalents for the `EH Imperial44
 - `Ctrl+Shift+.` to show or hide hidden files in Finder
 - `PrintScreen` for the macOS screenshot panel and `Shift+PrintScreen` for area capture
 - `Ctrl+=`, `Ctrl+-`, and `Ctrl+0` for zoom
-- `Alt+Shift` for language switching on chord release, without breaking `Alt+Shift+Tab`
-- `Win+Space` for language switching
+- `Alt+Shift` for native ABC/Russian - PC switching on chord release (up to 5 seconds)
+- `Win+Space` for the same native language switching, without sending `Ctrl+Space`
 - Context-aware Windows-style text navigation and selection for `Home`, `End`, word/document movement, and word deletion
 
 On macOS, run:

@@ -15,6 +15,9 @@ fi
 
 if [[ -x "${karabiner_cli}" ]]; then
   "${karabiner_cli}" --lint-complex-modifications "${src}"
+else
+  echo "Karabiner-Elements is required; run ./host/macos/bootstrap.sh first." >&2
+  exit 1
 fi
 
 mkdir -p "${dst_dir}"
@@ -28,6 +31,7 @@ trap - EXIT
 python3 - "${dst}" "${config}" <<'PY'
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 rule_path = Path(sys.argv[1])
@@ -36,7 +40,13 @@ rule_payload = json.loads(rule_path.read_text())
 new_rules = rule_payload["rules"]
 
 if config_path.exists():
-    config = json.loads(config_path.read_text())
+    original_config = config_path.read_bytes()
+    config = json.loads(original_config)
+    with tempfile.NamedTemporaryFile(
+        prefix="karabiner.json.backup-", dir=config_path.parent, delete=False
+    ) as backup:
+        backup.write(original_config)
+        print("Config backup:", backup.name)
 else:
     config = {"profiles": [{"name": "Default profile", "selected": True}]}
 

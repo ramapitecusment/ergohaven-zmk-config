@@ -41,7 +41,9 @@ This is a host-side Karabiner setup. It does not require changing the ZMK firmwa
 
 `Alt+Tab` uses Karabiner's native `to_if_other_key_pressed` behavior so holding `Alt` keeps the macOS app switcher open like Windows, instead of sending a brittle one-shot `Command+Tab`.
 
-`Alt+Shift` is delayed until the chord is released without another key. This preserves Windows-style `Alt+Shift+Tab`: it moves backward in the app switcher without also changing the input source. Both key orders, `Alt` then `Shift` and `Shift` then `Alt`, are supported.
+`Alt+Shift` is delayed until the chord is released without another key. Both key orders, `Alt` then `Shift` and `Shift` then `Alt`, are configured. The timeout is 5000 ms (previously the implicit 1000 ms default). Another key, mouse button, or scroll event cancels the switch; this keeps modifier shortcuts such as `Alt+Shift+Tab` from changing the language. Release the chord before typing in the new language.
+
+Language switching uses native `input_source_if` / `input_source_unless` and `select_input_source`, not a synthesized `Ctrl+Space`. ABC switches to `com.apple.keylayout.RussianWin` (Russian - PC); any other source switches to ABC. `Win+Space` uses the same pair. Source conditions are evaluated when the trigger is pressed, selecting one branch for that press. No shell script, extra daemon, or stored language counter is involved. Other installed languages remain available from the macOS input menu.
 
 `Ctrl+left click` is handled on the configured 2.4G mouse (vendor `7511`, product `64096`) while Control is held on the Imperial44. The installer enables `Modify events` for both devices; holding Shift at the same time is preserved.
 
@@ -100,7 +102,7 @@ If language switching does not work, check that macOS has at least two input sou
 System Settings -> Keyboard -> Text Input -> Edit
 ```
 
-For your current setup, macOS has `ABC`, `Russian`, and `Kazakh` enabled.
+Enable `ABC` and `Russian - PC` for the configured native toggle. The September 2026 audit found ABC, RussianWin, and Chinese Pinyin installed; the old claim that Kazakh was installed was stale. The doctor reports the actual enabled sources and warns if either required layout is missing.
 
 ## Native Karabiner Surfaces
 
@@ -110,12 +112,13 @@ The setup uses supported Karabiner surfaces:
 - `karabiner_cli --show-settings-window-guidance` checks permissions, driver status, and virtual keyboard readiness in `doctor.sh`.
 - `karabiner_cli --list-connected-devices` confirms the Imperial44 vendor/product ids.
 - Complex modification JSON is installed under `~/.config/karabiner/assets/complex_modifications/` and enabled in `~/.config/karabiner/karabiner.json`.
+- The installer requires a successful native lint and saves a private `karabiner.json.backup-*` file beside the live config before replacing it.
+- Generic `control` and `option` modifiers replace identical left/right duplicates; side-specific Alt handlers remain where their output differs.
 
 Useful Karabiner features to consider later:
 
 - `frontmost_application_if` / `frontmost_application_unless`: app-specific exceptions, for example keeping real shell `Ctrl+C` in Terminal while using Windows copy elsewhere.
-- `input_source_if` / `input_source_unless`: mappings that only run for a specific macOS input source.
-- `to.select_input_source`: direct input source selection if you later want a dedicated English/Russian/Kazakh switch key.
+- `input_source_if` / `input_source_unless` and `to.select_input_source` are now used for native ABC/Russian - PC switching.
 - `to.from_event`: temporary pass-through modes for apps where the Windows remaps should be disabled.
 - JavaScript complex modifications: useful if the JSON grows hard to maintain, but the current generated JSON is simpler and works with the CLI linter.
 
