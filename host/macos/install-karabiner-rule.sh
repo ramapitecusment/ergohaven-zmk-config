@@ -2,11 +2,11 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "${repo_root}/host/macos/karabiner-paths.sh"
 src="${repo_root}/host/karabiner/imperial44-windows-shortcuts.json"
-dst_dir="${HOME}/.config/karabiner/assets/complex_modifications"
+dst_dir="${karabiner_config_dir}/assets/complex_modifications"
 dst="${dst_dir}/imperial44-windows-shortcuts.json"
-config="${HOME}/.config/karabiner/karabiner.json"
-karabiner_cli="/Library/Application Support/org.pqrs/Karabiner-Elements/bin/karabiner_cli"
+config="${karabiner_config_dir}/karabiner.json"
 
 if [[ ! -f "${src}" ]]; then
   echo "Missing Karabiner rule: ${src}" >&2
@@ -83,25 +83,32 @@ for required_identifiers in (imperial_identifiers, mouse_identifiers):
 complex_modifications = profile.setdefault("complex_modifications", {})
 rules = complex_modifications.setdefault("rules", [])
 
-remove_descriptions = {
+legacy_descriptions = {
     "Imperial44 RuEn input-source switching",
     "Ctrl+Shift+1 selects ABC; Ctrl+Shift+2 selects Russian",
     "Imperial44 Windows-style shortcuts",
     "Windows-style shortcuts on macOS",
-    "Imperial44 Windows-style shortcuts on macOS",
 }
-rules[:] = [
-    rule
-    for rule in rules
-    if rule.get("description") not in remove_descriptions
-]
-rules.extend(new_rules)
+# Replace each group in place so unrelated shortcuts retain their priority.
+# Insert a missing group before its successor in the distributed rule list.
+insert_at = len(rules)
+for new_rule in reversed(new_rules):
+    description = new_rule["description"]
+    names = {description}
+    if description == "Imperial44 Windows-style shortcuts on macOS":
+        names.update(legacy_descriptions)
+    positions = [i for i, rule in enumerate(rules) if rule.get("description") in names]
+    if positions:
+        insert_at = positions[0]
+        for i in reversed(positions):
+            del rules[i]
+    rules.insert(insert_at, new_rule)
 
 config_path.parent.mkdir(parents=True, exist_ok=True)
-temporary_path = config_path.with_name(config_path.name + ".tmp")
-temporary_path.write_text(json.dumps(config, indent=4) + "\n")
-temporary_path.chmod(0o600)
-temporary_path.replace(config_path)
+with tempfile.NamedTemporaryFile(mode="w", dir=config_path.parent, delete=False) as temporary:
+    json.dump(config, temporary, indent=4)
+    temporary.write("\n")
+Path(temporary.name).replace(config_path)
 PY
 
 cat <<EOF

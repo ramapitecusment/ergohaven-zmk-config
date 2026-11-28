@@ -2,6 +2,97 @@
   "title": "Windows-style shortcuts on macOS",
   "rules": [
     {
+      "description": "Imperial44: Windows format and comment shortcuts in JetBrains IDEs",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "l",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "option"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "l",
+              "modifiers": [
+                "left_command",
+                "left_option"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "device_if",
+              "identifiers": [
+                {
+                  "vendor_id": 7504,
+                  "product_id": 24926,
+                  "is_keyboard": true
+                }
+              ]
+            },
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.jetbrains\\.goland$",
+                "^com\\.jetbrains\\.rustrover$",
+                "^com\\.google\\.android\\.studio$"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "slash",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "slash",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "device_if",
+              "identifiers": [
+                {
+                  "vendor_id": 7504,
+                  "product_id": 24926,
+                  "is_keyboard": true
+                }
+              ]
+            },
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.jetbrains\\.goland$",
+                "^com\\.jetbrains\\.rustrover$",
+                "^com\\.google\\.android\\.studio$"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "description": "Imperial44 Windows-style shortcuts on macOS",
       "manipulators": [
         {
@@ -19,15 +110,13 @@
           },
           "to": [
             {
-              "key_code": "left_option",
-              "lazy": true
-            }
-          ],
-          "to_if_alone": [
-            {
               "select_input_source": {
                 "input_source_id": "^com\\.apple\\.keylayout\\.RussianWin$"
               }
+            },
+            {
+              "key_code": "left_option",
+              "lazy": true
             }
           ],
           "to_if_other_key_pressed": [
@@ -68,10 +157,7 @@
                 }
               ]
             }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 5000
-          }
+          ]
         },
         {
           "type": "basic",
@@ -88,15 +174,13 @@
           },
           "to": [
             {
-              "key_code": "left_option",
-              "lazy": true
-            }
-          ],
-          "to_if_alone": [
-            {
               "select_input_source": {
                 "input_source_id": "^com\\.apple\\.keylayout\\.ABC$"
               }
+            },
+            {
+              "key_code": "left_option",
+              "lazy": true
             }
           ],
           "to_if_other_key_pressed": [
@@ -137,10 +221,7 @@
                 }
               ]
             }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 5000
-          }
+          ]
         },
         {
           "type": "basic",
@@ -157,15 +238,13 @@
           },
           "to": [
             {
-              "key_code": "right_option",
-              "lazy": true
-            }
-          ],
-          "to_if_alone": [
-            {
               "select_input_source": {
                 "input_source_id": "^com\\.apple\\.keylayout\\.RussianWin$"
               }
+            },
+            {
+              "key_code": "right_option",
+              "lazy": true
             }
           ],
           "to_if_other_key_pressed": [
@@ -206,10 +285,7 @@
                 }
               ]
             }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 5000
-          }
+          ]
         },
         {
           "type": "basic",
@@ -226,15 +302,13 @@
           },
           "to": [
             {
-              "key_code": "right_option",
-              "lazy": true
-            }
-          ],
-          "to_if_alone": [
-            {
               "select_input_source": {
                 "input_source_id": "^com\\.apple\\.keylayout\\.ABC$"
               }
+            },
+            {
+              "key_code": "right_option",
+              "lazy": true
             }
           ],
           "to_if_other_key_pressed": [
@@ -275,10 +349,7 @@
                 }
               ]
             }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 5000
-          }
+          ]
         },
         {
           "type": "basic",
@@ -718,15 +789,13 @@
           },
           "to": [
             {
-              "key_code": "left_shift",
-              "lazy": true
-            }
-          ],
-          "to_if_alone": [
-            {
               "select_input_source": {
                 "input_source_id": "^com\\.apple\\.keylayout\\.RussianWin$"
               }
+            },
+            {
+              "key_code": "left_shift",
+              "lazy": true
             }
           ],
           "conditions": [
@@ -748,10 +817,7 @@
                 }
               ]
             }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 5000
-          }
+          ]
         },
         {
           "type": "basic",
@@ -768,15 +834,13 @@
           },
           "to": [
             {
-              "key_code": "left_shift",
-              "lazy": true
-            }
-          ],
-          "to_if_alone": [
-            {
               "select_input_source": {
                 "input_source_id": "^com\\.apple\\.keylayout\\.ABC$"
               }
+            },
+            {
+              "key_code": "left_shift",
+              "lazy": true
             }
           ],
           "conditions": [
@@ -798,10 +862,7 @@
                 }
               ]
             }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 5000
-          }
+          ]
         },
         {
           "type": "basic",
@@ -818,15 +879,13 @@
           },
           "to": [
             {
-              "key_code": "right_shift",
-              "lazy": true
-            }
-          ],
-          "to_if_alone": [
-            {
               "select_input_source": {
                 "input_source_id": "^com\\.apple\\.keylayout\\.RussianWin$"
               }
+            },
+            {
+              "key_code": "right_shift",
+              "lazy": true
             }
           ],
           "conditions": [
@@ -848,10 +907,7 @@
                 }
               ]
             }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 5000
-          }
+          ]
         },
         {
           "type": "basic",
@@ -868,15 +924,13 @@
           },
           "to": [
             {
-              "key_code": "right_shift",
-              "lazy": true
-            }
-          ],
-          "to_if_alone": [
-            {
               "select_input_source": {
                 "input_source_id": "^com\\.apple\\.keylayout\\.ABC$"
               }
+            },
+            {
+              "key_code": "right_shift",
+              "lazy": true
             }
           ],
           "conditions": [
@@ -898,10 +952,7 @@
                 }
               ]
             }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 5000
-          }
+          ]
         },
         {
           "type": "basic",
@@ -2624,6 +2675,42 @@
               "key_code": "x",
               "modifiers": [
                 "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "device_if",
+              "identifiers": [
+                {
+                  "vendor_id": 7504,
+                  "product_id": 24926,
+                  "is_keyboard": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "z",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "z",
+              "modifiers": [
+                "left_command",
+                "left_shift"
               ]
             }
           ],

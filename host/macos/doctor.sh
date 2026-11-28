@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-karabiner_cli="/Library/Application Support/org.pqrs/Karabiner-Elements/bin/karabiner_cli"
-config="${HOME}/.config/karabiner/karabiner.json"
+source "$(dirname "${BASH_SOURCE[0]}")/karabiner-paths.sh"
+config="${karabiner_config_dir}/karabiner.json"
 
 section() {
   printf '\n== %s ==\n' "$1"
@@ -21,16 +21,32 @@ fi
 
 section "Karabiner"
 if [[ -x "${karabiner_cli}" ]]; then
-  "${karabiner_cli}" --version
+  version="$("${karabiner_cli}" --version)"
+  echo "${version}"
   "${karabiner_cli}" --show-current-profile-name || true
-  "${karabiner_cli}" --show-settings-window-guidance || true
+  if guidance="$("${karabiner_cli}" --show-settings-window-guidance)"; then
+    printf '%s\n' "${guidance}"
+    python3 - "${version}" "${guidance}" <<'PYTHON'
+import json
+import sys
+
+context = json.loads(sys.argv[2]).get("guidance_context", {})
+if context.get("core_agents_running") is True and context.get("core_daemons_running") is False:
+    label = "Karabiner-Elements Privileged Daemons"
+    if sys.argv[1].startswith("17."):
+        label += " v3"
+    print(f"Check {label} in System Settings > General > Login Items & Extensions > Background Activity.")
+PYTHON
+  fi
 else
   echo "karabiner_cli missing"
 fi
 
 section "Connected Devices"
 if [[ -x "${karabiner_cli}" ]]; then
-  "${karabiner_cli}" --list-connected-devices | python3 -m json.tool
+  if ! "${karabiner_cli}" --list-connected-devices | python3 -m json.tool; then
+    echo "Connected devices unavailable."
+  fi
 fi
 
 section "Config Summary"
@@ -93,8 +109,9 @@ In a normal text field:
   Alt+Tab should switch apps.
   Alt+Esc should switch windows of the current app.
   Alt+Shift+Esc should switch those windows in reverse.
-  Alt+Shift should toggle ABC/Russian - PC on release, including a 2-second hold.
+  Alt+Shift should toggle ABC/Russian - PC once when the second key is pressed.
+  Hold both keys for two seconds and verify that releasing them keeps the new layout.
   Test both press orders: Alt then Shift, and Shift then Alt.
   Win+Space should toggle the same two layouts without opening the Codex pet.
-  Alt+Shift+Tab should move backward without switching the input source.
+  Starting Alt+Shift+Tab or Alt+Shift+Esc should also change the input source.
 EOF

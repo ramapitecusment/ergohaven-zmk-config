@@ -19,6 +19,8 @@ The setup is host-side. It does not require changing ZMK firmware.
 It maps common Windows actions to their macOS equivalents for the `EH Imperial44` device:
 
 - `Ctrl+C/X/V/A/Z/Y/S/F/R/T/W/N/O/P/L`
+- `Ctrl+Shift+Z` for Redo
+- `Ctrl+Alt+L` for formatting and `Ctrl+/` for line comments in GoLand, RustRover, and Android Studio
 - `Ctrl+Shift+F` for project-wide search in IDEs
 - `Alt+Tab`
 - `Alt+Esc` / `Alt+Shift+Esc` for switching windows of the current application
@@ -33,7 +35,7 @@ It maps common Windows actions to their macOS equivalents for the `EH Imperial44
 - `Ctrl+Shift+.` to show or hide hidden files in Finder
 - `PrintScreen` for the macOS screenshot panel and `Shift+PrintScreen` for area capture
 - `Ctrl+=`, `Ctrl+-`, and `Ctrl+0` for zoom
-- `Alt+Shift` for native ABC/Russian - PC switching on chord release (up to 5 seconds)
+- `Alt+Shift` for native ABC/Russian - PC switching as soon as the second modifier is pressed
 - `Win+Space` for the same native language switching, without sending `Ctrl+Space`
 - Context-aware Windows-style text navigation and selection for `Home`, `End`, word/document movement, and word deletion
 

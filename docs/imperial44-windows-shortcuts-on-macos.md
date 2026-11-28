@@ -7,6 +7,8 @@ This is a host-side Karabiner setup. It does not require changing the ZMK firmwa
 ## Enabled Shortcuts
 
 - `Ctrl+C/X/V/A/Z/Y/S/F/R/T/W/N/O/P/L` -> common macOS `Command` shortcuts.
+- `Ctrl+Shift+Z` for Redo
+- `Ctrl+Alt+L` for formatting and `Ctrl+/` for line comments in GoLand, RustRover, and Android Studio
 - `Ctrl+Shift+F` -> project-wide search (`Command+Shift+F`) in Android Studio and other IDEs.
 - `Alt+Tab` -> macOS app switcher.
 - `Alt+Shift+Tab` -> reverse macOS app switcher.
@@ -29,7 +31,7 @@ This is a host-side Karabiner setup. It does not require changing the ZMK firmwa
 - `PrintScreen` -> open the macOS Screenshot panel (`Shift+Command+5`).
 - `Shift+PrintScreen` -> capture a selected area (`Shift+Command+4`).
 - `Ctrl+=` / `Ctrl+-` / `Ctrl+0` -> zoom in/out/reset.
-- `Alt+Shift` -> switch input source when the clean chord is released.
+- `Alt+Shift` -> switch input source when the second modifier is pressed.
 - `Win+Space` -> switch input source.
 - `Home` / `End` -> beginning/end of line while an accessibility text element is focused; otherwise the native event passes through.
 - `Ctrl+Left` / `Ctrl+Right` -> previous/next word.
@@ -41,7 +43,7 @@ This is a host-side Karabiner setup. It does not require changing the ZMK firmwa
 
 `Alt+Tab` uses Karabiner's native `to_if_other_key_pressed` behavior so holding `Alt` keeps the macOS app switcher open like Windows, instead of sending a brittle one-shot `Command+Tab`.
 
-`Alt+Shift` is delayed until the chord is released without another key. Both key orders, `Alt` then `Shift` and `Shift` then `Alt`, are configured. The timeout is 5000 ms (previously the implicit 1000 ms default). Another key, mouse button, or scroll event cancels the switch; this keeps modifier shortcuts such as `Alt+Shift+Tab` from changing the language. Release the chord before typing in the new language.
+With either Shift, pressing the second key of `Alt+Shift` switches the layout once, in either key order. Shortcuts that start with this chord, including `Alt+Shift+Tab` and `Alt+Shift+Esc`, also change the layout.
 
 Language switching uses native `input_source_if` / `input_source_unless` and `select_input_source`, not a synthesized `Ctrl+Space`. ABC switches to `com.apple.keylayout.RussianWin` (Russian - PC); any other source switches to ABC. `Win+Space` uses the same pair. Source conditions are evaluated when the trigger is pressed, selecting one branch for that press. No shell script, extra daemon, or stored language counter is involved. Other installed languages remain available from the macOS input menu.
 

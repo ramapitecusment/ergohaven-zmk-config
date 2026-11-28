@@ -90,6 +90,5 @@ Quick test in a normal text field:
   Ctrl+A should select all.
   Ctrl+D should bookmark/add favorite where Command+D normally does.
   Alt+Tab should switch apps.
-  Alt+Shift should switch the input source when released.
-  Alt+Shift+Tab should move backward without switching the input source.
+  Alt+Shift should switch the input source as soon as the second key is pressed.
 EOF
